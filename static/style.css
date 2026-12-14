@@ -1,0 +1,701 @@
+/* ================================
+   SECURITY MODE PAGE
+================================ */
+
+.mode-header {
+    text-align: center;
+    margin: 45px auto 35px;
+    max-width: 850px;
+}
+
+.mode-header h1 {
+    font-size: 36px;
+    color: #ffffff;
+    margin-bottom: 12px;
+}
+
+.mode-header p {
+    color: #b8c7dc;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+/* Mode label */
+
+.mode-label {
+    display: inline-block;
+    padding: 8px 18px;
+    border-radius: 25px;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.mode-label.vulnerable {
+    background: rgba(255, 75, 75, 0.15);
+    color: #ff7777;
+    border: 1px solid #ff5555;
+}
+
+.mode-label.secure {
+    background: rgba(40, 220, 150, 0.15);
+    color: #42e6a4;
+    border: 1px solid #42e6a4;
+}
+
+/* Module section */
+
+.module-section {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+.module-section h2 {
+    color: #ffffff;
+    font-size: 27px;
+    margin-bottom: 25px;
+}
+
+/* Module grid */
+
+.module-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+/* Module cards */
+
+.module-card {
+    background: linear-gradient(145deg,
+            #142d50,
+            #102440);
+
+    border: 1px solid rgba(100, 180, 255, 0.25);
+    border-radius: 16px;
+    padding: 25px;
+    min-height: 180px;
+    transition: 0.3s ease;
+}
+
+.module-card:hover {
+    transform: translateY(-6px);
+    border-color: #38bdf8;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
+.module-card h3 {
+    color: #38d9f5;
+    font-size: 21px;
+    margin-bottom: 15px;
+}
+
+.module-card p {
+    color: #c5d3e5;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+/* Module buttons */
+
+.module-card a {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 10px 18px;
+    background: #1685e8;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.module-card a:hover {
+    background: #36b9f5;
+    transform: translateY(-2px);
+}
+
+/* Back button */
+
+.back-link {
+    display: inline-block;
+    margin: 20px;
+    color: #38d9f5;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.back-link:hover {
+    color: #ffffff;
+}
+
+/* Responsive design */
+
+@media (max-width: 768px) {
+    .module-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .mode-header h1 {
+        font-size: 28px;
+    }
+}
+
+@media (max-width: 500px) {
+    .module-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .module-section {
+        padding: 12px;
+    }
+
+    .mode-header h1 {
+        font-size: 25px;
+    }
+}
+
+
+/* =================================
+   GLOBAL STYLING
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #08172e;
+    color: #ffffff;
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+}
+
+/* =================================
+   NAVIGATION BAR
+================================= */
+
+.navbar {
+    width: 100%;
+    min-height: 75px;
+    padding: 15px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #102542;
+    border-bottom: 1px solid #263f60;
+}
+
+.brand {
+    color: #38d9f5;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+}
+
+.nav-links a {
+    color: #d5e4f5;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: #38d9f5;
+}
+
+.status {
+    background: rgba(40, 220, 150, 0.15);
+    color: #42e6a4;
+    padding: 7px 15px;
+    border-radius: 20px;
+    font-size: 13px;
+}
+
+/* =================================
+   MAIN CONTENT
+================================= */
+
+main {
+    width: 100%;
+    min-height: 75vh;
+    padding: 35px 7%;
+}
+
+/* =================================
+   HERO SECTION
+================================= */
+
+.hero {
+    max-width: 1000px;
+    margin: 25px auto 55px;
+    padding: 65px 30px;
+    text-align: center;
+    border: 1px solid #315b91;
+    border-radius: 22px;
+    background: linear-gradient(135deg, #164b91, #102c55, #14213d);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+}
+
+.hero-tag {
+    color: #53dff5;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    color: #ffffff;
+    font-size: 46px;
+    line-height: 1.25;
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    color: #42d9f5;
+}
+
+
+.hero p {
+    color: #c5d3e5;
+    font-size: 17px;
+    line-height: 1.7;
+}
+
+/* =================================
+   GLOBAL DASHBOARD STYLING
+================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #08172e;
+    color: #ffffff;
+}
+
+a {
+    text-decoration: none;
+}
+
+/* =================================
+   NAVBAR
+================================= */
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 7%;
+    background: #102542;
+    border-bottom: 1px solid #294362;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.brand {
+    color: #38d9f5;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.nav-links {
+    display: flex;
+    gap: 25px;
+}
+
+.nav-links a {
+    color: #d5e4f5;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: #38d9f5;
+}
+
+.status {
+    color: #42e6a4;
+    background: rgba(40, 220, 150, 0.15);
+    padding: 7px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+}
+
+/* =================================
+   MAIN CONTENT
+================================= */
+
+main {
+    min-height: 75vh;
+    padding: 30px 7%;
+}
+
+/* =================================
+   HERO SECTION
+================================= */
+
+.hero {
+    max-width: 1100px;
+    margin: 20px auto 50px;
+    padding: 65px 25px;
+    text-align: center;
+    border: 1px solid #315b91;
+    border-radius: 22px;
+    background: linear-gradient(135deg, #164b91, #102c55, #14213d);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+}
+
+.hero-tag {
+    color: #53dff5;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: 46px;
+    line-height: 1.25;
+    margin: 10px 0 20px;
+}
+
+.hero h1 span {
+    color: #42d9f5;
+}
+
+.hero p {
+    color: #c5d3e5;
+    font-size: 17px;
+}
+
+/* =================================
+   MODE SECTION
+================================= */
+
+.mode-section {
+    max-width: 1100px;
+    margin: 40px auto;
+}
+
+.mode-section h2,
+.learning-section h2 {
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.section-description {
+    color: #b8c7dc;
+    margin-bottom: 25px;
+}
+
+.mode-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.mode-card {
+    padding: 30px;
+    border-radius: 18px;
+    background: #142d50;
+    border: 1px solid #315078;
+    transition: 0.3s;
+}
+
+.mode-card:hover {
+    transform: translateY(-5px);
+    border-color: #38bdf8;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+}
+
+.mode-card.vulnerable {
+    border-top: 4px solid #ff6464;
+}
+
+.mode-card.secure {
+    border-top: 4px solid #42e6a4;
+}
+
+.card-icon {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.card-label {
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    color: #a8bdd6;
+}
+
+.mode-card h3 {
+    font-size: 23px;
+    margin: 12px 0;
+}
+
+.mode-card.vulnerable h3 {
+    color: #ff7777;
+}
+
+.mode-card.secure h3 {
+    color: #42e6a4;
+}
+
+.mode-card p,
+.mode-card li {
+    color: #c5d3e5;
+    line-height: 1.8;
+}
+
+.mode-card ul {
+    padding-left: 22px;
+    margin-bottom: 25px;
+}
+
+/* =================================
+   BUTTONS
+================================= */
+
+.btn {
+    display: inline-block;
+    padding: 12px 20px;
+    border-radius: 8px;
+    color: #ffffff;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn-danger {
+    background: #e94b3c;
+}
+
+.btn-danger:hover {
+    background: #ff6252;
+}
+
+.btn-success {
+    background: #16a878;
+}
+
+.btn-success:hover {
+    background: #27c995;
+}
+
+/* =================================
+   LEARNING SECTION
+================================= */
+
+.learning-section {
+    max-width: 1100px;
+    margin: 55px auto 35px;
+}
+
+.learning-section h2 {
+    margin-bottom: 25px;
+}
+
+.learning-section .module-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.learning-section .module-card {
+    min-height: 180px;
+    padding: 25px;
+    background: linear-gradient(145deg, #142d50, #102440);
+    border: 1px solid #315078;
+    border-radius: 16px;
+}
+
+.learning-section .module-card h3 {
+    color: #38d9f5;
+}
+
+.learning-section .module-card p {
+    color: #c5d3e5;
+}
+
+/* =================================
+   FOOTER
+================================= */
+
+footer {
+    text-align: center;
+    padding: 25px 15px;
+    background: #102542;
+    border-top: 1px solid #294362;
+    color: #aabbd0;
+}
+
+footer p {
+    margin: 6px;
+    font-size: 14px;
+}
+
+/* =================================
+   RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 768px) {
+
+    .mode-grid,
+    .learning-section .module-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        font-size: 34px;
+    }
+
+    .navbar {
+        justify-content: center;
+    }
+
+    .nav-links {
+        gap: 15px;
+    }
+
+    main {
+        padding: 20px 5%;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero {
+        padding: 40px 18px;
+    }
+
+    .hero h1 {
+        font-size: 28px;
+    }
+
+    .mode-card {
+        padding: 22px;
+    }
+}
+
+
+/* =================================
+   SECURELAB DASHBOARD STATISTICS
+================================= */
+
+.stats-section {
+    max-width: 1100px;
+    margin: 40px auto;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.stat-card {
+    padding: 25px 18px;
+    text-align: center;
+    background: linear-gradient(145deg, #164b91, #102c55);
+    border: 1px solid rgba(56, 189, 248, 0.4);
+    border-radius: 16px;
+    transition: 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    border-color: #38d9f5;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+}
+
+.stat-card h3 {
+    color: #42d9f5;
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+.stat-card p {
+    color: #c5d3e5;
+    font-size: 14px;
+}
+
+@media (max-width: 768px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* =================================
+   SECURELAB DASHBOARD STATISTICS
+================================= */
+
+.stats-section {
+    max-width: 1100px;
+    margin: 40px auto;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.stat-card {
+    padding: 25px 18px;
+    text-align: center;
+    background: linear-gradient(145deg, #164b91, #102c55);
+    border: 1px solid rgba(56, 189, 248, 0.4);
+    border-radius: 16px;
+    transition: 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    border-color: #38d9f5;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+}
+
+.stat-card h3 {
+    color: #42d9f5;
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+.stat-card p {
+    color: #c5d3e5;
+    font-size: 14px;
+}
+
+/* Responsive design */
+
+@media (max-width: 768px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+}

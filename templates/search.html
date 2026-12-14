@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+
+{% block title %}Reflected XSS | SecureLab{% endblock %}
+
+{% block content %}
+
+<section class="module-section">
+
+    <!-- Page Header -->
+    <div class="mode-header">
+        <span class="mode-label">WEB SECURITY DEMONSTRATION</span>
+
+        <h1>
+            {% if mode == "vulnerable" %}
+            Vulnerable <span>Reflected XSS</span>
+            {% else %}
+            Secure <span>Reflected XSS</span>
+            {% endif %}
+        </h1>
+
+        <p>
+            Learn how applications handle user search input
+            and how HTML escaping protects against XSS.
+        </p>
+    </div>
+
+    <!-- Search Demonstration -->
+    <div class="module-card">
+
+        <h2>Search Demonstration</h2>
+
+        <p>
+            Enter some text below to see how the application
+            displays your search input.
+        </p>
+
+        <form method="GET" action="{{ url_for('search_demo', mode=mode) }}">
+
+            <input type="text" name="q" placeholder="Enter search text..." value="{{ request.args.get('q', '') }}"
+                required>
+
+            <button type="submit" class="btn btn-success">
+                Search
+            </button>
+
+        </form>
+
+        <hr>
+
+        <!-- Search Result -->
+        <div class="search-result">
+
+            <h3>Search Result</h3>
+
+            {% if query %}
+            <div class="result-box">
+                {{ query }}
+            </div>
+            {% else %}
+            <p>No search entered yet. Try typing Hello SecureLab.</p>
+            {% endif %}
+
+        </div>
+
+    </div>
+
+    <!-- Security Explanation -->
+    <div class="module-card">
+
+        <h2>Security Explanation</h2>
+
+        {% if mode == "vulnerable" %}
+
+        <h3 class="text-danger">Vulnerable Mode</h3>
+
+        <p>
+            User input is marked as safe HTML and rendered
+            without normal HTML escaping.
+        </p>
+
+        <p>
+            <strong>Risk:</strong>
+            Untrusted input may be interpreted as HTML.
+        </p>
+
+        {% else %}
+
+        <h3 class="text-success">Secure Mode</h3>
+
+        <p>
+            User input is displayed using normal Jinja
+            template escaping.
+        </p>
+
+        <p>
+            <strong>Protection:</strong>
+            Untrusted input is treated as text instead of HTML.
+        </p>
+
+        {% endif %}
+
+    </div>
+
+    <!-- Navigation -->
+    <div class="back-section">
+        <a href="{{ url_for('security_mode', mode=mode) }}" class="back-link">
+            ← Back to {{ mode }} mode
+        </a>
+    </div>
+
+</section>
+
+{% endblock %}

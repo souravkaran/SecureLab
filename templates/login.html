@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+
+{% block title %}{{ title }} | SecureLab{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+    <h1>{{ title }}</h1>
+
+    {% if mode == "vulnerable" %}
+    <p>Educational demonstration of unsafe login authentication.</p>
+    {% else %}
+    <p>Learn how secure authentication protects user accounts.</p>
+    {% endif %}
+</section>
+
+<section class="mode-grid">
+
+    <div class="mode-card">
+
+        <h2>Login</h2>
+
+        <form method="POST">
+
+            <label for="username">Username</label>
+            <input type="text" id="username" name="username" placeholder="Enter username" required>
+
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" placeholder="Enter password" required>
+
+            <button type="submit">
+                Login
+            </button>
+
+        </form>
+
+        {% if message %}
+        <div class="alert {% if success %}alert-success{% else %}alert-danger{% endif %}">
+            {{ message }}
+        </div>
+        {% endif %}
+
+        <p>
+            Demo username: <strong>admin</strong>
+            <br>
+            Demo password: <strong>lab123</strong>
+        </p>
+
+    </div>
+
+    <div class="mode-card">
+
+        <h2>How this works</h2>
+
+        {% if mode == "vulnerable" %}
+
+        <h3>Vulnerable authentication</h3>
+
+        <p>
+            This demonstration builds an SQL query by joining
+            user input directly into the query string.
+        </p>
+
+        <p>
+            This unsafe approach can allow SQL Injection.
+        </p>
+
+        <div class="alert alert-warning">
+            Educational use only. Do not use real accounts or data.
+        </div>
+
+        {% else %}
+
+        <h3>Secure authentication</h3>
+
+        <p>
+            This demonstration uses parameterized SQL queries
+            and password hashing.
+        </p>
+
+        <p>
+            User input is treated as data rather than SQL code.
+        </p>
+
+        <div class="alert alert-success">
+            Secure coding practice: parameterized queries
+            and password hashing.
+        </div>
+
+        {% endif %}
+
+        <a href="{{ url_for('security_mode', mode=mode) }}" class="btn">
+            Back to {{ title }}
+        </a>
+
+    </div>
+
+</section>
+
+{% endblock %}

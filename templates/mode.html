@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block title %}{{ title }} | SecureLab{% endblock %}
+
+{% block content %}
+
+<section class="mode-section">
+
+    <div class="mode-header">
+        <span class="mode-label">WEB SECURITY LAB</span>
+        <h1>{{ title }}</h1>
+        <p>Choose a security demonstration to explore and understand web application vulnerabilities.</p>
+    </div>
+
+    <div class="module-grid">
+
+        <!-- Module 01: SQL Injection -->
+        <div class="module-card">
+            <span class="module-number">01</span>
+            <h3>SQL Injection</h3>
+            <p>Understand authentication vulnerabilities and learn how parameterized queries protect login systems.</p>
+            <a class="btn btn-success" href="{{ url_for('login', mode=mode) }}">
+                Open Login Demo →
+            </a>
+        </div>
+
+        <!-- Module 02: Reflected XSS -->
+        <div class="module-card">
+            <span class="module-number">02</span>
+            <h3>Reflected XSS</h3>
+            <p>Explore how unsafe search input can be interpreted as HTML and how output escaping prevents it.</p>
+            <a class="btn btn-success" href="{{ url_for('search_demo', mode=mode) }}">
+                Open Search Demo →
+            </a>
+        </div>
+
+        <!-- Module 03: Stored XSS -->
+        <div class="module-card">
+            <span class="module-number">03</span>
+            <h3>Stored XSS</h3>
+            <p>Learn how stored user comments can create security risks and how safe rendering prevents them.</p>
+            <a class="btn btn-success" href="{{ url_for('comments_demo', mode=mode) }}">
+                Open Comments Demo →
+            </a>
+        </div>
+
+    </div>
+
+    <div class="back-section">
+        <a href="{{ url_for('dashboard') }}" class="back-link">
+            ← Back to Dashboard
+        </a>
+    </div>
+
+</section>
+
+{% endblock %}

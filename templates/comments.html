@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+
+{% block title %}Stored XSS | SecureLab{% endblock %}
+
+{% block content %}
+
+<section class="module-section">
+
+    <div class="mode-header">
+        <span class="mode-label">WEB SECURITY DEMONSTRATION</span>
+
+        <h1>
+            {% if mode == "vulnerable" %}
+            Vulnerable <span>Stored XSS</span>
+            {% else %}
+            Secure <span>Stored XSS</span>
+            {% endif %}
+        </h1>
+
+        <p>
+            Learn how user comments are stored and safely displayed.
+        </p>
+    </div>
+
+    <div class="module-card">
+
+        <h2>Post a Comment</h2>
+
+        <form method="POST" action="{{ url_for('comments_demo', mode=mode) }}">
+
+            <textarea name="content" rows="4" placeholder="Write your comment..." required></textarea>
+
+            <button type="submit" class="btn btn-success">
+                Submit Comment
+            </button>
+
+        </form>
+
+    </div>
+
+    <div class="module-card">
+
+        <h2>Saved Comments</h2>
+
+        {% if comments %}
+
+        {% for comment in comments %}
+
+        <div class="comment-card">
+
+            <div class="comment-content">
+                {% if mode == "vulnerable" %}
+                {{ comment.content | safe }}
+                {% else %}
+                {{ comment.content }}
+                {% endif %}
+            </div>
+
+            <small>
+                Comment #{{ comment.id }}
+                | {{ comment.created_at }}
+            </small>
+
+        </div>
+
+        {% endfor %}
+
+        {% else %}
+
+        <p>No comments yet. Be the first to comment!</p>
+
+        {% endif %}
+
+    </div>
+
+    <div class="module-card">
+
+        <h2>Security Explanation</h2>
+
+        {% if mode == "vulnerable" %}
+
+        <p>
+            <strong>Vulnerable Mode:</strong>
+            Stored comments are rendered as HTML using the safe filter.
+        </p>
+
+        <p>
+            Risk: Untrusted HTML can be interpreted by the browser.
+        </p>
+
+        {% else %}
+
+        <p>
+            <strong>Secure Mode:</strong>
+            Jinja automatically escapes untrusted comment content.
+        </p>
+
+        <p>
+            Protection: HTML is displayed as text rather than interpreted.
+        </p>
+
+        {% endif %}
+
+    </div>
+
+    <div class="back-section">
+        <a href="{{ url_for('security_mode', mode=mode) }}" class="back-link">
+            ← Back to {{ mode }} mode
+        </a>
+    </div>
+
+</section>
+
+{% endblock %}

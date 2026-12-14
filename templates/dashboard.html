@@ -1,0 +1,206 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard | SecureLab{% endblock %}
+
+{% block content %}
+
+<!-- HERO SECTION -->
+<section class="hero">
+
+    <div class="hero-tag">WEB SECURITY LEARNING PLATFORM</div>
+
+    <h1>
+        Understand Attacks.<br>
+        <span>Build Better Security.</span>
+    </h1>
+
+    <p>
+        Explore common web vulnerabilities and learn how
+        secure coding techniques prevent them.
+    </p>
+
+</section>
+
+<!-- DASHBOARD STATISTICS -->
+<section class="stats-section">
+
+    <div class="stats-grid">
+
+        <div class="stat-card">
+            <h3>03</h3>
+            <p>Security Modules</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>02</h3>
+            <p>Learning Modes</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>06</h3>
+            <p>Demo Pages</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>100%</h3>
+            <p>Local Lab Environment</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- LEARNING MODE SECTION -->
+<section class="mode-section">
+
+    <h2>Choose Your Learning Mode</h2>
+
+    <p class="section-description">
+        Select a mode to start your security learning journey.
+    </p>
+
+    <div class="mode-grid">
+
+        <div class="mode-card vulnerable">
+
+            <div class="card-icon">⚠️</div>
+            <span class="card-label">LEARN THE RISKS</span>
+
+            <h3>Vulnerable Mode</h3>
+
+            <p>
+                Explore intentionally vulnerable examples
+                in a controlled local environment.
+            </p>
+
+            <ul>
+                <li>SQL Injection demonstration</li>
+                <li>Reflected XSS demonstration</li>
+                <li>Stored XSS demonstration</li>
+            </ul>
+
+            <a href="{{ url_for('security_mode', mode='vulnerable') }}" class="btn btn-danger">
+                Explore Vulnerabilities →
+            </a>
+
+        </div>
+
+        <div class="mode-card secure">
+
+            <div class="card-icon">🔐</div>
+            <span class="card-label">LEARN PROTECTION</span>
+
+            <h3>Secure Mode</h3>
+
+            <p>
+                Learn how defensive coding techniques
+                protect applications against attacks.
+            </p>
+
+            <ul>
+                <li>Parameterized SQL queries</li>
+                <li>Safe HTML rendering</li>
+                <li>Secure comment handling</li>
+            </ul>
+
+            <a href="{{ url_for('security_mode', mode='secure') }}" class="btn btn-success">
+                Explore Protection →
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- SECURITY OVERVIEW -->
+<section class="learning-section" id="modules">
+
+    <h2>Security Overview</h2>
+
+    <p class="section-description">
+        Explore the vulnerabilities covered in SecureLab
+        and their corresponding defensive techniques.
+    </p>
+
+
+    <div class="module-grid">
+
+        <!-- SQL INJECTION -->
+        <div class="module-card">
+            <span class="module-number">01</span>
+            <h3>SQL Injection</h3>
+
+            <p><strong>Risk:</strong> Unsafe SQL query construction.</p>
+            <p><strong>Protection:</strong> Parameterized queries and password hashing.</p>
+
+            <a href="{{ url_for('login', mode='vulnerable') }}" class="btn btn-danger">
+                Vulnerable Demo →
+            </a>
+
+            <a href="{{ url_for('login', mode='secure') }}" class="btn btn-success">
+                Secure Demo →
+            </a>
+        </div>
+
+        <!-- REFLECTED XSS -->
+        <div class="module-card">
+            <span class="module-number">02</span>
+            <h3>Reflected XSS</h3>
+
+            <p><strong>Risk:</strong> Unsafe rendering of search input.</p>
+            <p><strong>Protection:</strong> Automatic HTML escaping.</p>
+
+            <a href="{{ url_for('search_demo', mode='vulnerable') }}" class="btn btn-danger">
+                Vulnerable Demo →
+            </a>
+
+            <a href="{{ url_for('search_demo', mode='secure') }}" class="btn btn-success">
+                Secure Demo →
+            </a>
+        </div>
+
+        <!-- STORED XSS -->
+        <div class="module-card">
+            <span class="module-number">03</span>
+            <h3>Stored XSS</h3>
+
+            <p><strong>Risk:</strong> Unsafe display of stored comments.</p>
+            <p><strong>Protection:</strong> Safe output rendering.</p>
+
+            <a href="{{ url_for('comments_demo', mode='vulnerable') }}" class="btn btn-danger">
+                Vulnerable Demo →
+            </a>
+
+            <a href="{{ url_for('comments_demo', mode='secure') }}" class="btn btn-success">
+                Secure Demo →
+            </a>
+        </div>
+
+    </div>
+
+
+</section>
+
+<!-- PROJECT INFORMATION -->
+<section class="learning-section">
+
+    <h2>About SecureLab</h2>
+
+    <div class="module-card">
+        <p>
+            SecureLab is an educational web security platform
+            designed to demonstrate common web vulnerabilities
+            and compare vulnerable coding practices with
+            secure implementation techniques.
+        </p>
+
+        <p>
+            All vulnerable demonstrations are intended
+            for a controlled local learning environment.
+        </p>
+    </div>
+
+</section>
+
+{% endblock %}

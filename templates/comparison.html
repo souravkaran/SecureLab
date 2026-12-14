@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+
+{% block title %}Security Code Comparison | SecureLab{% endblock %}
+
+{% block content %}
+
+<section class="learning-section">
+
+    <div class="hero">
+        <div class="hero-tag">INTERACTIVE SECURITY LAB</div>
+        <h1>Security <span>Code Comparison</span></h1>
+        <p>Compare vulnerable coding practices with secure solutions.</p>
+    </div>
+
+    <div class="module-card">
+        <h2>01. SQL Injection</h2>
+        <p>Learn how unsafe SQL queries can be protected using parameterized queries.</p>
+
+        <div class="module-grid">
+            <div class="module-card">
+                <h3 style="color:#ff7777;">Vulnerable Code</h3>
+                <pre><code>query = "SELECT * FROM users WHERE username = '" + username + "'"
+cursor.execute(query)</code></pre>
+                <p>Problem: User input is directly joined with SQL commands.</p>
+            </div>
+
+            <div class="module-card">
+                <h3 style="color:#65e6a5;">Secure Code</h3>
+                <pre><code>query = "SELECT * FROM users WHERE username = ?"
+cursor.execute(query, (username,))</code></pre>
+                <p>Protection: Parameterized queries keep input separate from SQL commands.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="module-card">
+        <h2>02. Reflected XSS</h2>
+        <p>Learn how to safely display search input provided by users.</p>
+
+        <div class="module-grid">
+            <div class="module-card">
+                <h3 style="color:#ff7777;">Vulnerable Code</h3>
+                <pre><code>return f"&lt;h2&gt;Search: {search_query}&lt;/h2&gt;"</code></pre>
+                <p>Problem: User input is inserted into HTML without escaping.</p>
+            </div>
+
+            <div class="module-card">
+                <h3 style="color:#65e6a5;">Secure Code</h3>
+                <pre><code>from flask import render_template
+
+return render_template(
+    "search.html",
+    search_query=search_query
+)</code></pre>
+                <p>Protection: Jinja automatically escapes variables in normal HTML templates.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="module-card">
+        <h2>03. Stored XSS</h2>
+        <p>Learn how to safely store and display user comments.</p>
+
+        <div class="module-grid">
+            <div class="module-card">
+                <h3 style="color:#ff7777;">Vulnerable Code</h3>
+                <pre><code>{{ comment | safe }}</code></pre>
+                <p>Problem: The safe filter disables normal HTML escaping.</p>
+            </div>
+
+            <div class="module-card">
+                <h3 style="color:#65e6a5;">Secure Code</h3>
+                <pre><code>{{ comment }}</code></pre>
+                <p>Protection: Normal Jinja rendering automatically escapes HTML in a standard HTML template.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="module-card">
+        <h2>Security Best Practices</h2>
+        <ul>
+            <li>Use parameterized SQL queries.</li>
+            <li>Escape untrusted HTML content.</li>
+            <li>Never trust user input.</li>
+            <li>Use secure password hashing.</li>
+            <li>Validate input on the server side.</li>
+            <li>Keep debug mode disabled in production.</li>
+        </ul>
+    </div>
+
+    <div class="back-section">
+        <a href="{{ url_for('dashboard') }}" class="back-link">
+            ← Back to Dashboard
+        </a>
+    </div>
+
+</section>
+
+{% endblock %}
